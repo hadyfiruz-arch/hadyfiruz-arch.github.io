@@ -1,1 +1,802 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8b5cf6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>🌷 روزانه من</title>
 
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
+  background:linear-gradient(135deg,#faf5ff,#fdf2f8,#eff6ff);
+  color:#27233a;
+  min-height:100vh;
+  padding:18px;
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+}
+
+header{
+  background:linear-gradient(135deg,#8b5cf6,#ec4899);
+  color:white;
+  padding:28px 22px;
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(139,92,246,.22);
+  margin-bottom:18px;
+}
+
+header h1{
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+header p{
+  opacity:.92;
+  font-size:15px;
+}
+
+.card{
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:18px;
+  box-shadow:0 8px 30px rgba(50,30,80,.08);
+}
+
+.summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.stat{
+  text-align:center;
+  padding:18px 10px;
+  border-radius:18px;
+  background:#faf7ff;
+}
+
+.stat strong{
+  display:block;
+  font-size:27px;
+  color:#7c3aed;
+  margin-bottom:4px;
+}
+
+.stat span{
+  color:#777;
+  font-size:13px;
+}
+
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.section-title h2{
+  font-size:20px;
+}
+
+.add-box{
+  display:flex;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+input{
+  width:100%;
+  border:2px solid #e9dff8;
+  background:white;
+  border-radius:14px;
+  padding:13px 14px;
+  font-size:15px;
+  outline:none;
+  direction:rtl;
+}
+
+input:focus{
+  border-color:#a78bfa;
+}
+
+button{
+  border:0;
+  border-radius:14px;
+  padding:12px 17px;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.add-btn{
+  background:#7c3aed;
+  color:white;
+  white-space:nowrap;
+}
+
+.habit{
+  border:1px solid #eee6f7;
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:10px;
+  background:#fff;
+}
+
+.habit-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.habit-name{
+  font-weight:600;
+  font-size:15px;
+  word-break:break-word;
+}
+
+.habit-actions{
+  display:flex;
+  gap:5px;
+}
+
+.small-btn{
+  padding:7px 10px;
+  font-size:12px;
+  background:#f3effb;
+  color:#6d28d9;
+}
+
+.delete{
+  color:#dc2626;
+}
+
+.days{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+}
+
+.day{
+  text-align:center;
+  font-size:11px;
+  color:#777;
+}
+
+.check{
+  width:100%;
+  aspect-ratio:1;
+  border-radius:10px;
+  border:1px solid #e5dff0;
+  background:#faf9fc;
+  margin-top:5px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:16px;
+  transition:.2s;
+}
+
+.check.checked{
+  background:linear-gradient(135deg,#8b5cf6,#ec4899);
+  color:white;
+  border-color:transparent;
+}
+
+.progress-area{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:10px;
+}
+
+.circle{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:conic-gradient(#8b5cf6 0deg,#ec4899 0deg,#eee 0deg);
+  position:relative;
+}
+
+.circle::before{
+  content:"";
+  position:absolute;
+  width:135px;
+  height:135px;
+  background:white;
+  border-radius:50%;
+}
+
+.circle-content{
+  position:relative;
+  text-align:center;
+}
+
+.circle-content strong{
+  display:block;
+  font-size:34px;
+  color:#7c3aed;
+}
+
+.circle-content span{
+  color:#777;
+  font-size:13px;
+}
+
+.weeks{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.week{
+  background:#faf8ff;
+  border:1px solid #eee7f7;
+  border-radius:17px;
+  padding:14px;
+  text-align:center;
+}
+
+.week h3{
+  font-size:14px;
+  margin-bottom:9px;
+}
+
+.week-number{
+  font-size:25px;
+  font-weight:700;
+  color:#8b5cf6;
+}
+
+.bar-wrap{
+  height:12px;
+  background:#eee;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  border-radius:20px;
+  transition:.3s;
+}
+
+.note textarea{
+  width:100%;
+  min-height:120px;
+  resize:vertical;
+  border:2px solid #eee3f7;
+  border-radius:16px;
+  padding:14px;
+  font-family:inherit;
+  font-size:15px;
+  outline:none;
+}
+
+.save-note{
+  margin-top:10px;
+  background:#ec4899;
+  color:white;
+}
+
+.empty{
+  text-align:center;
+  color:#888;
+  padding:25px 10px;
+}
+
+footer{
+  text-align:center;
+  color:#999;
+  font-size:12px;
+  padding:15px;
+}
+
+@media(max-width:650px){
+  body{
+    padding:10px;
+  }
+
+  header{
+    padding:23px 15px;
+  }
+
+  header h1{
+    font-size:25px;
+  }
+
+  .summary{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .stat{
+    padding:14px 5px;
+  }
+
+  .stat strong{
+    font-size:22px;
+  }
+
+  .weeks{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .add-box{
+    flex-direction:column;
+  }
+
+  .add-btn{
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1>🌷 روزانه من</h1>
+  <p>قدم‌های کوچک امروز، پیشرفت بزرگ فردا ✨</p>
+</header>
+
+<div class="card">
+  <div class="summary">
+    <div class="stat">
+      <strong id="todayDone">0</strong>
+      <span>تیک امروز</span>
+    </div>
+
+    <div class="stat">
+      <strong id="totalDone">0</strong>
+      <span>کل تیک‌ها</span>
+    </div>
+
+    <div class="stat">
+      <strong id="overallPercent">0%</strong>
+      <span>پیشرفت کلی</span>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+
+  <div class="section-title">
+    <h2>🌱 عادت‌های من</h2>
+  </div>
+
+  <div class="add-box">
+    <input id="habitInput" type="text" placeholder="مثلاً مطالعه ۲۰ دقیقه...">
+    <button class="add-btn" onclick="addHabit()">＋ افزودن عادت</button>
+  </div>
+
+  <div id="habitList"></div>
+
+</div>
+
+<div class="card">
+
+  <div class="section-title">
+    <h2>📊 پیشرفت ماهانه</h2>
+  </div>
+
+  <div class="progress-area">
+    <div class="circle" id="monthCircle">
+      <div class="circle-content">
+        <strong id="monthPercent">0%</strong>
+        <span>این ماه</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="card">
+
+  <div class="section-title">
+    <h2>🗓️ چهار هفته</h2>
+  </div>
+
+  <div class="weeks">
+
+    <div class="week">
+      <h3>هفته اول</h3>
+      <div class="week-number" id="week0">0%</div>
+      <div class="bar-wrap">
+        <div class="bar" id="bar0"></div>
+      </div>
+    </div>
+
+    <div class="week">
+      <h3>هفته دوم</h3>
+      <div class="week-number" id="week1">0%</div>
+      <div class="bar-wrap">
+        <div class="bar" id="bar1"></div>
+      </div>
+    </div>
+
+    <div class="week">
+      <h3>هفته سوم</h3>
+      <div class="week-number" id="week2">0%</div>
+      <div class="bar-wrap">
+        <div class="bar" id="bar2"></div>
+      </div>
+    </div>
+
+    <div class="week">
+      <h3>هفته چهارم</h3>
+      <div class="week-number" id="week3">0%</div>
+      <div class="bar-wrap">
+        <div class="bar" id="bar3"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="card note">
+
+  <div class="section-title">
+    <h2>📝 یادداشت امروز</h2>
+  </div>
+
+  <textarea id="note" placeholder="امروز چه حسی داشتی؟ چه کاری رو خوب انجام دادی؟"></textarea>
+
+  <button class="save-note" onclick="saveNote()">ذخیره یادداشت 💾</button>
+
+</div>
+
+<footer>
+  ساخته شده با ❤️ برای «روزانه من»
+</footer>
+
+</div>
+
+<script>
+
+const defaultHabits = [
+  "💧 خوردن ۸ لیوان آب",
+  "🏃 ۳۰ دقیقه ورزش",
+  "😴 خواب کافی",
+  "🚶 پیاده‌روی",
+  "🧘 ۱۵ دقیقه مدیتیشن",
+  "🥗 پختن غذای سالم",
+  "📖 خواندن ۵ صفحه کتاب",
+  "🛏️ مرتب کردن تخت",
+  "🌙 خوابیدن قبل از نیمه‌شب"
+];
+
+let habits = JSON.parse(localStorage.getItem("roozane_habits"));
+
+if(!Array.isArray(habits) || habits.length === 0){
+  habits = defaultHabits;
+}
+
+let checks = JSON.parse(localStorage.getItem("roozane_checks")) || {};
+
+const dayNames = ["ش","ی","د","س","چ","پ","ج"];
+
+function saveData(){
+  localStorage.setItem("roozane_habits",JSON.stringify(habits));
+  localStorage.setItem("roozane_checks",JSON.stringify(checks));
+}
+
+function getKey(habitIndex,week,day){
+  return habitIndex + "-" + week + "-" + day;
+}
+
+function addHabit(){
+
+  const input = document.getElementById("habitInput");
+  const name = input.value.trim();
+
+  if(!name){
+    alert("لطفاً اسم عادت را وارد کن 🌷");
+    input.focus();
+    return;
+  }
+
+  habits.push(name);
+
+  input.value="";
+
+  saveData();
+  render();
+
+  input.focus();
+}
+
+document.getElementById("habitInput").addEventListener("keydown",function(e){
+
+  if(e.key === "Enter"){
+    addHabit();
+  }
+
+});
+
+function deleteHabit(index){
+
+  if(confirm("این عادت حذف شود؟")){
+    habits.splice(index,1);
+    saveData();
+    render();
+  }
+
+}
+
+function editHabit(index){
+
+  const newName = prompt("نام جدید عادت:",habits[index]);
+
+  if(newName !== null && newName.trim() !== ""){
+    habits[index] = newName.trim();
+    saveData();
+    render();
+  }
+
+}
+
+function toggle(index,week,day){
+
+  const key = getKey(index,week,day);
+
+  checks[key] = !checks[key];
+
+  saveData();
+  render();
+
+}
+
+function isChecked(index,week,day){
+
+  return !!checks[getKey(index,week,day)];
+
+}
+
+function renderHabits(){
+
+  const list = document.getElementById("habitList");
+
+  if(habits.length === 0){
+    list.innerHTML = `
+      <div class="empty">
+        هنوز عادتی اضافه نکردی 🌱
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = habits.map((habit,index)=>{
+
+    let html = `
+      <div class="habit">
+
+        <div class="habit-top">
+
+          <div class="habit-name">
+            ${escapeHtml(habit)}
+          </div>
+
+          <div class="habit-actions">
+            <button class="small-btn" onclick="editHabit(${index})">✏️</button>
+            <button class="small-btn delete" onclick="deleteHabit(${index})">🗑️</button>
+          </div>
+
+        </div>
+
+        <div class="days">
+    `;
+
+    for(let day=0;day<7;day++){
+
+      html += `
+        <div class="day">
+
+          ${dayNames[day]}
+
+          <div
+            class="check ${isChecked(index,0,day) ? "checked" : ""}"
+            onclick="toggle(${index},0,${day})">
+            ${isChecked(index,0,day) ? "✓" : ""}
+          </div>
+
+        </div>
+      `;
+
+    }
+
+    html += `
+        </div>
+      </div>
+    `;
+
+    return html;
+
+  }).join("");
+
+}
+
+function getWeekProgress(week){
+
+  if(habits.length === 0) return 0;
+
+  let done=0;
+  let total=habits.length*7;
+
+  habits.forEach((_,index)=>{
+
+    for(let day=0;day<7;day++){
+
+      if(isChecked(index,week,day)){
+        done++;
+      }
+
+    }
+
+  });
+
+  return Math.round((done/total)*100);
+
+}
+
+function getMonthProgress(){
+
+  if(habits.length===0) return 0;
+
+  let done=0;
+  let total=habits.length*28;
+
+  habits.forEach((_,index)=>{
+
+    for(let week=0;week<4;week++){
+
+      for(let day=0;day<7;day++){
+
+        if(isChecked(index,week,day)){
+          done++;
+        }
+
+      }
+
+    }
+
+  });
+
+  return Math.round((done/total)*100);
+
+}
+
+function renderWeeks(){
+
+  for(let i=0;i<4;i++){
+
+    const p=getWeekProgress(i);
+
+    document.getElementById("week"+i).textContent=p+"%";
+    document.getElementById("bar"+i).style.width=p+"%";
+
+  }
+
+}
+
+function renderMonth(){
+
+  const p=getMonthProgress();
+
+  document.getElementById("monthPercent").textContent=p+"%";
+
+  const circle=document.getElementById("monthCircle");
+
+  const deg=p*3.6;
+
+  circle.style.background =
+    `conic-gradient(#8b5cf6 0deg,#ec4899 ${deg}deg,#eee ${deg}deg)`;
+
+}
+
+function renderSummary(){
+
+  let total=0;
+
+  habits.forEach((_,index)=>{
+
+    for(let week=0;week<4;week++){
+
+      for(let day=0;day<7;day++){
+
+        if(isChecked(index,week,day)){
+          total++;
+        }
+
+      }
+
+    }
+
+  });
+
+  const todayDone = habits.filter((_,index)=>{
+    return isChecked(index,0,0);
+  }).length;
+
+  const possible=habits.length*28;
+
+  const percent=possible
+    ? Math.round((total/possible)*100)
+    : 0;
+
+  document.getElementById("todayDone").textContent=todayDone;
+  document.getElementById("totalDone").textContent=total;
+  document.getElementById("overallPercent").textContent=percent+"%";
+
+}
+
+function saveNote(){
+
+  const note=document.getElementById("note").value;
+
+  localStorage.setItem("roozane_note",note);
+
+  alert("یادداشت ذخیره شد ❤️");
+
+}
+
+function loadNote(){
+
+  document.getElementById("note").value =
+    localStorage.getItem("roozane_note") || "";
+
+}
+
+function escapeHtml(text){
+
+  return text
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+function render(){
+
+  renderHabits();
+  renderWeeks();
+  renderMonth();
+  renderSummary();
+
+}
+
+loadNote();
+render();
+
+</script>
+
+</body>
+</html>
